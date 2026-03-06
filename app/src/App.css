@@ -1,0 +1,76 @@
+/* App-specific styles */
+
+/* Smooth scrolling for the entire page */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Hide scrollbar for cleaner look while maintaining functionality */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F6F8FA;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(61, 107, 86, 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(61, 107, 86, 0.5);
+}
+
+/* Selection color */
+::selection {
+  background: rgba(61, 107, 86, 0.2);
+  color: #162C24;
+}
+
+/* Focus styles */
+*:focus-visible {
+  outline: 2px solid #3D6B56;
+  outline-offset: 2px;
+}
+
+/* Button hover transitions */
+button {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+/* Card hover effects */
+.card-glass {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Image loading placeholder */
+img {
+  background: linear-gradient(135deg, #E9EEF3 0%, #F6F8FA 100%);
+}
+
+/* Prevent text selection on interactive elements */
+button,
+[role="button"] {
+  user-select: none;
+}
+
+/* Mobile touch improvements */
+@media (hover: none) {
+  .card-glass:hover {
+    transform: none;
+  }
+}
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

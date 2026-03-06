@@ -1,0 +1,124 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 20% 97%;
+    --background-secondary: 210 18% 93%;
+    --foreground: 155 28% 13%;
+    --card: 0 0% 100%;
+    --card-foreground: 155 28% 13%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 155 28% 13%;
+    --primary: 155 28% 32%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 18% 93%;
+    --secondary-foreground: 155 28% 13%;
+    --muted: 210 18% 93%;
+    --muted-foreground: 155 12% 39%;
+    --accent: 155 28% 32%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 155 20% 88%;
+    --input: 155 20% 88%;
+    --ring: 155 28% 32%;
+    --radius: 1.125rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Manrope', sans-serif;
+  }
+}
+
+@layer components {
+  .font-heading {
+    font-family: 'Manrope', sans-serif;
+  }
+  .font-body {
+    font-family: 'Inter', sans-serif;
+  }
+  .font-mono {
+    font-family: 'Space Mono', monospace;
+  }
+  
+  .text-label {
+    @apply font-mono text-xs uppercase tracking-[0.14em];
+  }
+  
+  .bg-primary-soft {
+    background-color: #F6F8FA;
+  }
+  
+  .bg-secondary-soft {
+    background-color: #E9EEF3;
+  }
+  
+  .text-forest {
+    color: #162C24;
+  }
+  
+  .text-sage {
+    color: #5A6F66;
+  }
+  
+  .text-sage-dark {
+    color: #3D6B56;
+  }
+  
+  .bg-sage {
+    background-color: #3D6B56;
+  }
+  
+  .bg-sage-light {
+    background-color: rgba(61, 107, 86, 0.1);
+  }
+  
+  .border-sage {
+    border-color: rgba(61, 107, 86, 0.22);
+  }
+  
+  .card-glass {
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(22, 44, 36, 0.08);
+  }
+  
+  .shadow-card {
+    box-shadow: 0 18px 50px rgba(22, 44, 36, 0.1);
+  }
+  
+  .noise-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.04;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
